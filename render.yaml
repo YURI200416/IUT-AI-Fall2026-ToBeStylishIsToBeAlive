@@ -1,0 +1,12 @@
+# Render blueprint: tells Render how to build and run the app from the Dockerfile.
+# Render sets the PORT variable itself; the Dockerfile reads it.
+services:
+  - type: web
+    name: to-be-stylish
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    branch: main

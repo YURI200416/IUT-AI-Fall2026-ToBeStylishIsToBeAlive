@@ -1,0 +1,46 @@
+{
+  "warmth": {
+    "logistic_regression_name": {
+      "accuracy_mean": 0.8972,
+      "macro_f1_mean": 0.8922,
+      "macro_f1_std": 0.0091
+    },
+    "linear_svm_name": {
+      "accuracy_mean": 0.9064,
+      "macro_f1_mean": 0.9087,
+      "macro_f1_std": 0.0063
+    },
+    "naive_bayes_name": {
+      "accuracy_mean": 0.8621,
+      "macro_f1_mean": 0.8327,
+      "macro_f1_std": 0.0106
+    },
+    "logistic_regression_name_and_price": {
+      "accuracy_mean": 0.8979,
+      "macro_f1_mean": 0.8926,
+      "macro_f1_std": 0.0089
+    }
+  },
+  "formality": {
+    "logistic_regression_name": {
+      "accuracy_mean": 0.9816,
+      "macro_f1_mean": 0.9356,
+      "macro_f1_std": 0.0126
+    },
+    "linear_svm_name": {
+      "accuracy_mean": 0.9967,
+      "macro_f1_mean": 0.9893,
+      "macro_f1_std": 0.0039
+    },
+    "naive_bayes_name": {
+      "accuracy_mean": 0.9747,
+      "macro_f1_mean": 0.9081,
+      "macro_f1_std": 0.0098
+    },
+    "logistic_regression_name_and_price": {
+      "accuracy_mean": 0.9822,
+      "macro_f1_mean": 0.9381,
+      "macro_f1_std": 0.0145
+    }
+  }
+}
