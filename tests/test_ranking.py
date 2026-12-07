@@ -174,3 +174,11 @@ def test_precomputed_scores_match_per_item_scores():
         slow, _ = model_score_item(item, "cold", "formal", 2000.0, bundle)
         fast, _ = model_score_item_precomputed(item, "cold", "formal", 2000.0, probs)
         assert abs(slow - fast) < 1e-9
+
+
+def test_budget_filter_hides_items_over_budget():
+    items = load_items()
+    cheap = filter_items(items, max_price=1000.0)
+    assert cheap
+    assert all(i.price <= 1000.0 for i in cheap)
+    assert len(cheap) < len(items)

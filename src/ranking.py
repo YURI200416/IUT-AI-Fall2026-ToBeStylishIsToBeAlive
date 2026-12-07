@@ -136,10 +136,13 @@ def load_items(
     return items
 
 
-def filter_items(items, colour: str | None = None, brand: str | None = None, size: str | None = None):
-    """Keep items matching the chosen colour, brand and size. None or "" means no filter.
+def filter_items(
+    items, colour: str | None = None, brand: str | None = None,
+    size: str | None = None, max_price: float | None = None,
+):
+    """Keep items matching the chosen colour, brand, size and budget. None means no filter.
 
-    Size uses SIMULATED data.
+    max_price is in INR. Size uses SIMULATED data.
     """
     out = []
     for item in items:
@@ -148,6 +151,8 @@ def filter_items(items, colour: str | None = None, brand: str | None = None, siz
         if brand and item.brand.lower() != brand.lower():
             continue
         if size and size not in item.sizes:
+            continue
+        if max_price is not None and item.price > max_price:
             continue
         out.append(item)
     return out

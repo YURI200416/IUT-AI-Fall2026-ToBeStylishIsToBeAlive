@@ -62,7 +62,8 @@ st.markdown("**Ranking factors**")
 weather = st.selectbox("Weather", ["cold", "mild", "warm"], index=1)
 occasion = st.selectbox("Occasion", ["casual", "formal"])
 budget_uzs = st.slider(
-    "Budget (sums)", min_value=30_000, max_value=2_000_000, value=300_000, step=10_000,
+    "Budget (sums): hides items above this price",
+    min_value=30_000, max_value=2_000_000, value=300_000, step=10_000,
 )
 budget_inr = budget_uzs / UZS_PER_INR
 
@@ -71,7 +72,9 @@ filtered = filter_items(
     colour=None if colour == "any" else colour,
     brand=brand.strip() or None,
     size=None if size == "any" else size,
+    max_price=budget_inr,
 )
+st.caption(f"{len(filtered):,} items are within the budget and the other filters.")
 
 if model is not None:
     probs = get_probs(model, items)
