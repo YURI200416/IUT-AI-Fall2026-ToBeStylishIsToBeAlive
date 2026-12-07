@@ -5,7 +5,6 @@ venv
 __pycache__
 *.pyc
 .pytest_cache
-data/raw/
 notebooks/
 tests/
 *.md

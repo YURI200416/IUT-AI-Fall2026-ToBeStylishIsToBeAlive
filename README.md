@@ -22,7 +22,10 @@ See [RUN.md](RUN.md) for local setup, tests, Docker and deployment.
 
 | Name | Role |
 |---|---|
-|  |  |
-|  |  |
-|  |  |
-|  |  |
+| Shuxratov Mirzoamir | Lead, presentation |
+| Umarov Samin | Data analysis |
+| Yurov Yuriy | Deployment |
+| Radjabov Alisher | ML engineering |
+| Sattarov Sanjarbek | Evaluation, testing |
+| Sagintaeva Rigina | UI |
+| Jidilev Vladislav | Data preprocessing |
