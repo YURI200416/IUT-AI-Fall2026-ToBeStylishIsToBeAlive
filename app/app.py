@@ -30,10 +30,10 @@ def get_rate():
     return get_uzs_per_inr()
 
 
+st.set_page_config(page_title="To Be Stylish", page_icon="👔")
+
 UZS_PER_INR, RATE_NOTE = get_rate()
 
-
-st.set_page_config(page_title="To Be Stylish", page_icon="👔")
 st.title("To Be Stylish Is To Be Alive")
 st.caption("Ranked clothing picks from Myntra listings. Prices shown in sums (UZS).")
 st.info(
