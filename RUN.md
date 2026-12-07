@@ -32,6 +32,6 @@ The host is Render, set up by `render.yaml`:
 1. Create a Render account and choose "New" then "Blueprint".
 2. Connect the GitHub repository and pick the branch to deploy.
 3. Render builds the Dockerfile and starts the app. It checks `/_stcore/health` to confirm it's running.
-4. The live URL appears on the service page. Put it here: _to be added after the first deploy_.
+4. Live demo: https://to-be-stylish.onrender.com
 
 The free plan sleeps after a period without visitors. Open the link a few minutes before the presentation so it's awake.

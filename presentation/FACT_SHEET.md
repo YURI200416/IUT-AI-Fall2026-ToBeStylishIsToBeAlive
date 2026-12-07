@@ -44,7 +44,7 @@ Each slide lists what goes on it and which file to use. "To do" means the item i
    data, so no dollar prices. Next step: real shopper data.
    - Use: the "Limits to state plainly" section.
 7. **Live link and questions.**
-   - To do: the live link once deployed.
+   - Live link: https://to-be-stylish.onrender.com
 
 ## What the app does
 - Ranks 8,100 clothing and footwear items from Myntra listings (2020, Indian rupees).
