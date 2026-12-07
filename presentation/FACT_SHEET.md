@@ -4,7 +4,7 @@ Use these numbers as they are. Say what is simulated.
 
 ## In plain words
 - **The app** helps someone find clothes they like. You pick a colour, brand and size, and it ranks
-  the matching items. It also considers weather, occasion and budget.
+  the matching items. Items above your budget are hidden. Weather and occasion decide the order.
 - **The data** is about 8,100 real clothing listings from an Indian shop, Myntra, from 2020.
 - **Sizes and popularity are made up** (simulated) for this demo. They are not real shopper data.
 - **The AI part** is a small model that reads a product's name and guesses whether it is warm or
@@ -26,7 +26,7 @@ Use these numbers as they are. Say what is simulated.
 Each slide lists what goes on it and which file to use. "To do" means the item is not finished yet.
 
 1. **Title.** "To Be Stylish Is To Be Alive". One line: a ranked list of clothes that fit your
-   colour, size, brand, weather, occasion and budget.
+   colour, size, brand and budget. Weather and occasion decide the order.
    - Use: team names, course name.
 2. **Who it is for.** Young people and teenagers looking for clothes. A ranked list shows which
    items are liked most (simulated here).
@@ -48,7 +48,7 @@ Each slide lists what goes on it and which file to use. "To do" means the item i
 
 ## What the app does
 - Ranks 8,100 clothing and footwear items from Myntra listings (2020, Indian rupees).
-- The user filters by colour, brand and size, then ranks by weather, occasion and budget.
+- The user filters by colour, brand, size and budget (items above the budget are hidden), then ranks the rest by weather and occasion.
 - Ties are broken by a simulated rating, then by price.
 - Prices are shown in sums (UZS), converted at a live exchange rate from open.er-api.com.
   If the live rate is unavailable, the app uses a fixed fallback (129.4 sums per rupee) and says so.
@@ -91,6 +91,7 @@ Each slide lists what goes on it and which file to use. "To do" means the item i
 1. Open the app. Point out the simulated-data banner at the top.
 2. Choose Colour = blue, Size = M. Show that the list narrows.
 3. Change Weather from mild to cold, then Occasion to formal. Show the ranking change.
+   Then move the Budget slider down to about 30,000 sums and show that most items disappear.
 4. Point to one item's price in sums and its simulated rating and likes.
 5. State the model result: it matches the rules at about 0.91 (warmth) and 0.99 (formality) macro-F1.
 6. State the limits: rule-based labels, simulated popularity, no origin data.
