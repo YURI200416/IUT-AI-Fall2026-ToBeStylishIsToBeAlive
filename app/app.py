@@ -8,7 +8,7 @@ import streamlit as st
 # Make `src/` importable when Streamlit runs this file directly.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.model import load_model, model_score_item  # noqa: E402
+from src.model import load_model, model_score_item_precomputed, precompute_probabilities  # noqa: E402
 from src.rates import get_uzs_per_inr  # noqa: E402
 from src.ranking import filter_items, load_items, rank_items  # noqa: E402
 
@@ -23,6 +23,12 @@ def get_items():
 @st.cache_resource
 def get_model():
     return load_model()
+
+
+@st.cache_resource
+def get_probs(_model, _items):
+    """Model probabilities for every item, computed once per server start."""
+    return precompute_probabilities(_items, _model)
 
 
 @st.cache_data(ttl=6 * 60 * 60)  # refresh the live rate every 6 hours
@@ -68,9 +74,10 @@ filtered = filter_items(
 )
 
 if model is not None:
+    probs = get_probs(model, items)
     results = rank_items(
         filtered, weather, occasion, budget_inr,
-        scorer=lambda item, w, o, b: model_score_item(item, w, o, b, model),
+        scorer=lambda item, w, o, b: model_score_item_precomputed(item, w, o, b, probs),
     )
     st.caption("Ranking: trained model (baseline).")
 else:

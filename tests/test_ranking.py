@@ -161,3 +161,16 @@ def test_size_filter_keeps_only_that_size():
     picked = filter_items(items, size="M")
     assert picked
     assert all("M" in i.sizes for i in picked)
+
+
+from src.model import model_score_item_precomputed, precompute_probabilities  # noqa: E402
+
+
+def test_precomputed_scores_match_per_item_scores():
+    bundle = load_model()
+    items = load_items()[:50]
+    probs = precompute_probabilities(items, bundle)
+    for item in items:
+        slow, _ = model_score_item(item, "cold", "formal", 2000.0, bundle)
+        fast, _ = model_score_item_precomputed(item, "cold", "formal", 2000.0, probs)
+        assert abs(slow - fast) < 1e-9
